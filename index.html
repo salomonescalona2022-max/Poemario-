@@ -483,7 +483,7 @@
       <p class="intro-text">
         Todo esto te lo quería dar para el último día, un día antes de que fueras a Rusia; tenía planeado algo así, pero en vista de todo, es para tu último día antes de que termine el semestre.
       </p>
-      <button class="pill-btn" onclick="goToScreen('screen-cover')">Siguiente</button>
+      <button type="button" class="pill-btn" onclick="return goToScreen('screen-cover');">Siguiente</button>
     </div>
   </section>
 
@@ -574,7 +574,7 @@
     </div>
 
     <div class="bottom-center-nav">
-      <button class="small-pill-btn" onclick="goToScreen('screen-levels')">Siguiente</button>
+      <button type="button" class="small-pill-btn" onclick="return goToScreen('screen-levels');">Siguiente</button>
     </div>
   </section>
 
@@ -582,6 +582,4 @@
   <section id="screen-levels" class="screen">
     <div class="levels-header">
       <h2>Niveles</h2>
-      <p>Toca cualquier recuadro para entrar y leer</p>
-    </div>
-    <div id="levels-grid
+      <p>Toca cualquier recuadro para entrar y 
