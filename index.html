@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Poemario — Gracias por tu amistad</title>
-  <!-- Tipografías orgánicas y literarias -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -22,6 +21,8 @@
       --card-border: #e5e0f5;
       --flores-bg: #fff0f3;
       --flores-border: #fda4af;
+      --dark-card-bg: #1e1b2e;
+      --dark-card-border: #4c1d95;
     }
 
     * {
@@ -39,7 +40,6 @@
       position: relative;
     }
 
-    /* Fuegos artificiales morados (portada e inicio) */
     #fireworks-canvas {
       position: fixed;
       inset: 0;
@@ -50,7 +50,6 @@
       transition: opacity 0.45s ease;
     }
 
-    /* Capa ambiental flotante: arañitas, delfines, aviones y helados */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -78,39 +77,22 @@
     }
 
     @keyframes walkSide {
-      0% {
-        transform: translateX(-28px) rotate(-6deg);
-      }
-      50% {
-        transform: translateX(28px) rotate(6deg);
-      }
-      100% {
-        transform: translateX(-28px) rotate(-6deg);
-      }
+      0% { transform: translateX(-28px) rotate(-6deg); }
+      50% { transform: translateX(28px) rotate(6deg); }
+      100% { transform: translateX(-28px) rotate(-6deg); }
     }
 
     @keyframes driftFloat {
-      0%, 100% {
-        transform: translateY(0px) rotate(-3deg);
-      }
-      50% {
-        transform: translateY(-16px) rotate(4deg);
-      }
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-16px) rotate(4deg); }
     }
 
     @keyframes glidePlane {
-      0% {
-        transform: translate(-32px, 10px) rotate(8deg);
-      }
-      50% {
-        transform: translate(32px, -12px) rotate(-4deg);
-      }
-      100% {
-        transform: translate(-32px, 10px) rotate(8deg);
-      }
+      0% { transform: translate(-32px, 10px) rotate(8deg); }
+      50% { transform: translate(32px, -12px) rotate(-4deg); }
+      100% { transform: translate(-32px, 10px) rotate(8deg); }
     }
 
-    /* Pantallas */
     .screen {
       display: none;
       position: relative;
@@ -129,7 +111,6 @@
       display: flex;
     }
 
-    /* Pantalla 1: Escrito inicial */
     .intro-box {
       background: rgba(255, 255, 255, 0.94);
       border: 2px solid #ede9fe;
@@ -172,7 +153,6 @@
       transform: scale(0.97);
     }
 
-    /* Pantalla 2: Portada principal */
     .cover-wrap {
       display: flex;
       flex-direction: column;
@@ -249,7 +229,6 @@
       transform: scale(1.03);
     }
 
-    /* Pantalla 3: Niveles interactivos */
     .levels-header {
       text-align: center;
       margin-bottom: 24px;
@@ -319,7 +298,6 @@
       z-index: 2;
     }
 
-    /* Ambientación especial Nivel 4 (Flores) */
     .level-card.flores-card {
       background-color: var(--flores-bg);
       border-color: var(--flores-border);
@@ -335,6 +313,38 @@
       color: #be123c;
     }
 
+    .level-card.dark-card {
+      background-color: var(--dark-card-bg);
+      border-color: var(--dark-card-border);
+      box-shadow: 0 8px 22px rgba(30, 27, 46, 0.22);
+    }
+
+    .level-card.dark-card:hover {
+      border-color: #8b5cf6;
+      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.28);
+    }
+
+    .level-card.dark-card .level-badge {
+      background-color: rgba(167, 139, 250, 0.2);
+      color: #ddd6fe;
+    }
+
+    .level-card.dark-card .level-title {
+      color: #ffffff;
+    }
+
+    .level-subnote {
+      display: block;
+      margin-top: 8px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #c4b5fd;
+      position: relative;
+      z-index: 2;
+    }
+
     .red-flower-deco {
       position: absolute;
       pointer-events: none;
@@ -342,7 +352,6 @@
       z-index: 1;
     }
 
-    /* Pantalla 4: Lectura del poema */
     .reader-card {
       background: rgba(255, 255, 255, 0.97);
       border: 2px solid #ede9fe;
@@ -423,47 +432,38 @@
 </head>
 <body>
 
-  <!-- Fuegos artificiales morados -->
   <canvas id="fireworks-canvas"></canvas>
 
-  <!-- Capa ambiental flotante: arañitas negras, delfines, aviones y helados -->
   <div class="ambient-layer" aria-hidden="true">
-    <!-- Arañita 1 -->
     <svg class="floating-item spider-walk" style="top: 11%; left: 7%; width: 34px;" viewBox="0 0 64 64">
       <circle cx="32" cy="34" r="10" fill="#111111"/>
       <circle cx="32" cy="22" r="6" fill="#111111"/>
       <path d="M22 30 L8 20 M22 34 L6 34 M22 38 L9 50 M42 30 L56 20 M42 34 L58 34 M42 38 L55 50" stroke="#111111" stroke-width="2.5" stroke-linecap="round" fill="none"/>
     </svg>
 
-    <!-- Arañita 2 -->
     <svg class="floating-item spider-walk" style="top: 70%; right: 8%; width: 30px; animation-delay: -4s;" viewBox="0 0 64 64">
       <circle cx="32" cy="34" r="10" fill="#111111"/>
       <circle cx="32" cy="22" r="6" fill="#111111"/>
       <path d="M22 30 L8 20 M22 34 L6 34 M22 38 L9 50 M42 30 L56 20 M42 34 L58 34 M42 38 L55 50" stroke="#111111" stroke-width="2.5" stroke-linecap="round" fill="none"/>
     </svg>
 
-    <!-- Delfín 1 -->
     <svg class="floating-item drift-slow" style="top: 20%; right: 11%; width: 46px;" viewBox="0 0 64 64">
       <path d="M10 38 C16 20, 38 14, 54 24 C47 26, 44 29, 46 33 C51 34, 55 33, 58 31 C54 41, 40 46, 26 42 L20 50 L18 41 Z" fill="#60a5fa"/>
     </svg>
 
-    <!-- Delfín 2 -->
     <svg class="floating-item drift-slow" style="bottom: 16%; left: 9%; width: 42px; animation-delay: -6s;" viewBox="0 0 64 64">
       <path d="M10 38 C16 20, 38 14, 54 24 C47 26, 44 29, 46 33 C51 34, 55 33, 58 31 C54 41, 40 46, 26 42 L20 50 L18 41 Z" fill="#38bdf8"/>
     </svg>
 
-    <!-- Avioncito 1 -->
     <svg class="floating-item plane-glide" style="top: 45%; left: 5%; width: 38px;" viewBox="0 0 64 64">
       <polygon points="8,32 56,14 42,50 32,36" fill="#94a3b8"/>
       <line x1="32" y1="36" x2="56" y2="14" stroke="#475569" stroke-width="2"/>
     </svg>
 
-    <!-- Avioncito 2 -->
     <svg class="floating-item plane-glide" style="top: 15%; left: 50%; width: 34px; animation-delay: -5s;" viewBox="0 0 64 64">
       <polygon points="8,32 56,14 42,50 32,36" fill="#a78bfa"/>
     </svg>
 
-    <!-- Helado 1 -->
     <svg class="floating-item drift-slow" style="bottom: 24%; right: 15%; width: 34px; animation-delay: -2s;" viewBox="0 0 64 64">
       <polygon points="20,28 44,28 32,58" fill="#d97706"/>
       <circle cx="26" cy="22" r="9" fill="#f472b6"/>
@@ -471,7 +471,6 @@
       <circle cx="32" cy="15" r="9" fill="#fb7185"/>
     </svg>
 
-    <!-- Helado 2 -->
     <svg class="floating-item drift-slow" style="top: 56%; left: 15%; width: 30px; animation-delay: -8s;" viewBox="0 0 64 64">
       <polygon points="20,28 44,28 32,58" fill="#b45309"/>
       <circle cx="32" cy="20" r="12" fill="#f9a8d4"/>
@@ -482,7 +481,7 @@
   <section id="screen-intro" class="screen active">
     <div class="intro-box">
       <p class="intro-text">
-        Todo esto te lo quería dar para el último día, un día antes de que fueras a Rusia; tenía planeado algo así, pero en vista de todo, es para tu último día antes de que termine el semestre.
+        El día que me enteré que te ibas, me dijiste si te podía escribir una carta, pero en vista que se me hace difícil escribirte...
       </p>
       <button type="button" class="pill-btn" onclick="return goToScreen('screen-cover');">Siguiente</button>
     </div>
@@ -494,8 +493,6 @@
       <h1 class="cover-title">Poemario</h1>
       <h2 class="cover-subtitle-main">Gracias por tu amistad</h2>
       <p class="cover-subtitle-small">Feliz último día de semestre, sobrevivimos.</p>
-
-      <!-- Imagen de portada subida al repositorio como portada.jpg -->
       <img src="./portada.jpg" alt="Ilustración de portada" class="cover-illustration" />
     </div>
 
@@ -504,10 +501,10 @@
     </div>
   </section>
 
-  <!-- PANTALLA 3: NIVELES -->
+  <!-- PANTALLA 3: CAPÍTULOS -->
   <section id="screen-levels" class="screen">
     <div class="levels-header">
-      <h2>Niveles</h2>
+      <h2>Capítulos</h2>
       <p>Toca cualquier recuadro para entrar y leer</p>
     </div>
     <div id="levels-grid" class="levels-grid"></div>
@@ -516,12 +513,12 @@
     </div>
   </section>
 
-  <!-- PANTALLA 4: LECTURA DEL POEMA -->
+  <!-- PANTALLA 4: LECTURA DEL CAPÍTULO -->
   <section id="screen-reader" class="screen">
     <div class="reader-card">
       <div class="reader-top-bar">
-        <button type="button" class="back-btn" onclick="return exitPoemLevel();">← Salir a niveles</button>
-        <span id="reader-level-label" class="reader-level-label">Nivel 1</span>
+        <button type="button" class="back-btn" onclick="return exitPoemLevel();">← Salir a capítulos</button>
+        <span id="reader-level-label" class="reader-level-label">Capítulo 1</span>
       </div>
       <h2 id="reader-heading" class="reader-heading">Título</h2>
       <div id="poem-body" class="poem-body"></div>
@@ -531,7 +528,8 @@
       </div>
     </div>
   </section>
-    <script>
+
+  <script>
     const TELEGRAM_BOT_TOKEN = "9299428057:AAGy2BkzhxeAT1xJXs3p6fQP3VK36Cql1wo";
     const TELEGRAM_CHAT_ID = "7522504760";
 
@@ -544,7 +542,7 @@
           "Pero condenado o no, se debe admitir que de vez en cuando la vida nos logra, igual como madre a su hijo, una lección dar: de que aunque nos desgarre el alma no poder regresar a momentos que se convirtieron en recuerdos que quedaron atrapados existiendo en nuestras mentes nada más, eso hace querer más el presente justo antes de que quede atrás, siempre incluyendo esos instantes donde estás obstinada porque ¿quién sabe por qué razón? En la biblioteca nos tocó estudiar, o cuando te ves súper tierna comiendo helado, mientras estamos sentados en el cafetín hablando nada más, mientras que estamos asustados por raspar cualquier parcial, o sobre todo cuando me das tu comida porque no te gusta comer nada de lo que dan, o cuando me abrazas y tu perfume a mi olfato un regalo le da.",
           "La estructura de lo que te llegué a apreciar en tan poco tiempo es un pilar, y mi cariño hacia ti una bisectriz sin final.",
           "Estás escribiendo tu propia historia, la cual es un libro hermoso del cual solo pocas páginas he podido leer y apreciar; sin embargo, es suficiente información como para saber que la escritora es de las personas más talentosas de las que un lápiz ha llegado a tocar, y solo quiero que escribas más capítulos para poderlos mirar.",
-          "En este vasto y amplio universo somos tan solo motas de polvo, conformadas de polvo de estrellas desintegradas que, pasados millones de años, se volvieron a encontrar, y aunque se vuelvan a alejar, solo el tiempo y espacio y tan solo una pizca de nuestra fuerza de voluntad dictarán el momento en que se vuelvan a juntar.",
+          "En este vasto y amplio universo somos tan solo motas de polvo, conformadas de polvo de estrellas desintegradas que, pasados millones de años, se volvieron a encontrar, y aunque se vuelvan a alejar, solo el tiempo y espacio y tan solo una pizca de nuestra fuerza de voluntad dictarán el momento en que se volvieron a juntar.",
           "Y aunque se me hace difícil expresar lo que llego a sentir, incluso hasta el punto de hacerme imposible tan siquiera mis emociones llegar a entender, incluso así, llegarte a querer fue lo más fácil que llegué a hacer, y extrañarte un dolor que no llegará nunca a desaparecer.",
           "A pesar de que al principio tu nombre fue difícil de recordar, ni siquiera tu rostro será capaz mi mente de olvidar.",
           "Después de todo, no me sorprende que al final del día te tengas que alejar, porque sé que las cosas buenas se hacen esperar, pero la vida me demostró contigo que a veces hace regalos de adelantar maravillas por pequeños instantes, incluso antes de que sea merecedor de ese privilegio realmente poderlo ganar; y menos mal, porque si fuera siempre necesario ser digno y esperar, ni mil vidas me alcanzarían para ganarme el privilegio de que en mi historia logres llegar.",
@@ -556,14 +554,20 @@
         level: 2,
         title: "¿Me gustas?",
         paragraphs: [
-          "Te preocupa que te llegue a querer más de lo que se le puede querer a una amistad, pero yo te digo que te llegué a amar más de lo que sin peligro a una persona o amiga se le puede amar, porque querer a alguien es un riesgo sin igual, le das tu llave de acceso a esa persona especial, para que entre a tus sentimientos para inundarlos de felicidad. Pero una vez adentro es fácil cualquier cosa fracturar, porque como demostró Newton en su ley donde las cosas llegan a reaccionar, solo una persona importante y valiosa puede ese mismo nivel de alegría que te da convertirlo en números negativos de tristeza y frialdad, porque te aseguro que cualquier insulto no puede doler más que una mirada tuya que sin una palabra exprese algo de indiferencia sin necesidad de hablar. Pero aún así te quiero sin buscar protección ni seguridad, porque solo así siento que te puedo ser honesto de verdad."
+          "Te preocupa que te llegue a querer más de lo que se le puede querer a una amistad, pero yo te digo que te llegué a amar más de lo que sin peligro de salir lastimado a una persona o amiga se le puede amar, porque querer a alguien es un riesgo sin igual, le das tu llave de acceso a esa persona especial, para que entre a tus sentimientos para inundarlos de felicidad. Pero una vez adentro es fácil cualquier cosa fracturar, porque como demostró Newton en su ley donde las cosas llegan a reaccionar, solo una persona importante y valiosa puede ese mismo nivel de alegría que te da convertirlo en números negativos de tristeza y frialdad, porque te aseguro que cualquier insulto no puede doler más que una mirada tuya que sin una palabra exprese algo de indiferencia sin necesidad de hablar. Pero aun así te quiero sin buscar protección ni seguridad, porque solo así siento que te puedo ser honesto de verdad.",
+          "Sinceramente no me molesta el hecho de que pienses que te quiero para algo más, porque entiendo que con mis actitudes puedo exagerar o malinterpretar, pero sí me duele que trates esa posibilidad como una enfermedad, que si te llegas a enterar enseguida te vas a alejar, como si de un crimen se tratara y yo fuera el criminal.",
+          "Ayer me preguntaste directamente por mensaje que si yo quería que fuéramos algo más, y me preocupó que hoy diferente me llegaras a tratar, pero me gusta saber que después de esa conversación todo entre los dos sigue siendo igual.",
+          "Pero el hecho es que sí, sí me gusta pasar tiempo contigo, ¿y a quién no? Sí me preocupo genuinamente cuando te sientes mal, no solo porque te obstinas y me tratas mal, sino porque no me gusta que alguien que me importa se sienta así.",
+          "Es verdad que al momento de que llegas se emocionan mis latidos, porque llega esa amiga en la que confío y que no quiero nunca que se aleje del lado mío. Hay ciertas cosas que me disgustan de ti, como el hecho de que dejas todo lo que tenga que ver con estudios al último día en la noche y después te molestas cuando no sacas tu nota esperada, aun cuando la que sacaste es mayor que la mía que estudié una semana antes; que casi nada te gusta comer, aunque esa sí tiene un lado agradable porque das tu comida, pero después aunque me lo niegas te duele la cabeza; que te quejas porque dices que estás unas tallas de más, pero igual aunque te hace daño por tu enfermedad comes dulces, aunque ahí soy cómplice porque te he seguido comprando a pesar de que me has dicho que no lo haga más, pero lo seguiré haciendo igual, aunque no me gusta que pienses así de ti cuando tu belleza es sin igual. Pero la que sin duda me disgusta más es que todos los fines tengas que viajar, porque obviamente lo entiendo y espero que te siga yendo bien allá, pero sería lindo tener los fines para salir a pasear.",
+          "Pero incluso con las cosas que me disgustan te sigo queriendo como no tienes idea, porque aunque no lo creas no soy perfecto, tengo muchos defectos que me da miedo que cuando los descubras te vayas a alejar; tal vez por eso mis actitudes se llegan a malinterpretar, mis inseguridades hacen que te trate de manera diferente a los demás, pero poco a poco has conocido más rasgos de los cuales no estoy orgulloso de mi personalidad y aun así has estado, y te prometo que de todo lo que hemos pasado, tu amistad la valoro incluso más que el oro.",
+          "Pero ante todo entiendo y descuida, aquí te lo digo en paz: te quiero como una amiga y no busco más."
         ]
       },
       {
         level: 3,
         title: "2 de noviembre",
         paragraphs: [
-          "Ya me cuesta imaginarme cómo serían las cosas si no estudiara contigo; el hecho de que la vida me haya dado el placer de conocerte es de los mayores obsequios que he recibido, y no me dio solo ese, sino también el ser tu amigo. En poco tiempo te convertiste en una persona muy especial para mí, y en una compañera que no quiero dejar de tener a mi lado nunca, aunque sé que es inevitable que en algún momento nos tengamos que alejar. Por eso me es importante aprovechar cualquier momento en el que podamos estar juntos. Tengo el deseo de que tengas un día muy lindo y especial, no solo porque es el día en que llegaste a este mundo, sino porque cada día en el que estás vuelves ese momento de mi vida especial, y te prometo que no lo digo por decir. Y si de alguna forma puedo devolverte el favor contribuyendo a que este día lo sea para ti, o cualquier otro día, solo dímelo. Sé que las cosas no han estado completamente bien entre los dos últimamente, y eso es algo que me aterra, y para muchas de estas cosas soy muy lento para poderlas interpretar. Veo cómo hay un aire diferente a cuando nuestra amistad comenzó, justo cuando no quiero que nada llegue a cambiar. Eres un ser tan importante en mi vida que, aunque no me perteneces, no te quiero perder; la constante urgencia de saber cómo estás es mi forma de quererte, aunque a veces mis intenciones se traduzcan mal. No creo haber tenido otra amiga a la que quiera tanto mientras que la veo con tan grande potencial. No sabes el enorme cariño que te tengo, más grande de lo que una mente humana sea capaz de imaginar, y no te pido que me tengas un cariño igual, solo que nunca olvides que hay personas como yo que siempre te vamos a amar y a apoyar en lo que decidas, y aunque sé que lo sabes, a veces en los peores momentos es fácil empezarlo a olvidar. Por eso, siempre que pueda, te lo quiero recordar. Y aunque de verdad quisiera evitar que en el futuro cosas malas lleguen a pasar, siempre voy a estar para ti, sin importar nada de lo que nos llegue a pasar; y aún cuando muchas cosas de este mundo no tenga el poder de solucionar, al menos en silencio a tu lado estaré. Eres una perla preciosa que no quiero perder y me comprometo a proteger, y no porque lo necesites —no eres una princesa que necesita a alguien más, o una fruta que le falte la mitad—, eres una persona completa e inteligente, tan inteligente que aunque no lo creas ni tú misma, a pesar de que eres de las mujeres más hermosas que he llegado a conocer, tu belleza nunca fue tu más grande cualidad. Eres independiente y tan preparada que no necesitas a alguien más, y si quiero estar siempre para ti es porque en mi corazón marcaste un lugar especial, y todos los humanos las cosas valiosas las buscan cuidar. No cambies nunca, solo sigue mejorando; eres un destello de luz muy brillante que no tiene igual.",
+          "Ya me cuesta imaginarme cómo serían las cosas si no estudiara contigo; el hecho de que la vida me haya dado el placer de conocerte es de los mayores obsequios que he recibido, y no me dio solo ese, sino también el ser tu amigo. En poco tiempo te convertiste en una persona muy especial para mí, y en una compañera que no quiero dejar de tener a mi lado nunca, aunque sé que es inevitable que en algún momento nos tengamos que alejar. Por eso me es importante aprovechar cualquier momento en el que podamos estar juntos. Tengo el deseo de que tengas un día muy lindo y especial, no solo porque es el día en que llegaste a este mundo, sino porque cada día en el que estás vuelves ese momento de mi vida especial, y te prometo que no lo digo por decir. Y si de alguna forma puedo devolverte el favor contribuyendo a que este día lo sea para ti, o cualquier otro día, solo dímelo. Sé que las cosas no han estado completamente bien entre los dos últimamente, y eso es algo que me aterra, y para muchas de estas cosas soy muy lento para poderlas interpretar. Veo cómo hay un aire diferente a cuando nuestra amistad comenzó, justo cuando no quiero que nada llegue a cambiar. Eres un ser tan importante en mi vida que, aunque no me perteneces, no te quiero perder; la constante urgencia de saber cómo estás es mi forma de quererte, aunque a veces mis intenciones se traduzcan mal. No creo haber tenido otra amiga a la que quiera tanto mientras que la veo con tan grande potencial. No sabes el enorme cariño que te tengo, más grande de lo que una mente humana sea capaz de imaginar, y no te pido que me tengas un cariño igual, solo que nunca olvides que hay personas como yo que siempre te vamos a amar y a apoyar en lo que decidas, y aunque sé que lo sabes, a veces en los peores momentos es fácil empezarlo a olvidar. Por eso, siempre que pueda, te lo quiero recordar. Y aunque de verdad quisiera evitar que en el futuro cosas malas lleguen a pasar, siempre voy a estar para ti, sin importar nada de lo que nos llegue a pasar; y aun cuando muchas cosas de este mundo no tenga el poder de solucionar, al menos en silencio a tu lado estaré. Eres una perla preciosa que no quiero perder y me comprometo a proteger, y no porque lo necesites —no eres una princesa que necesita a alguien más, o una fruta que le falte la mitad—, eres una persona completa e inteligente, tan inteligente que aunque no lo creas ni tú misma, a pesar de que eres de las mujeres más hermosas que he llegado a conocer, tu belleza nunca fue tu más grande cualidad. Eres independiente y tan preparada que no necesitas a alguien más, y si quiero estar siempre para ti es porque en mi corazón marcaste un lugar especial, y todos los humanos las cosas valiosas las buscan cuidar. No cambies nunca, solo sigue mejorando; eres un destello de luz muy brillante que no tiene igual.",
           "Te quiero mil galaxias enteras y más."
         ]
       },
@@ -572,14 +576,16 @@
         title: "Flores",
         isFlores: true,
         paragraphs: [
-          "Porque para ver el cielo no es necesario mirar hacia arriba, solo basta con ver en tus ojos mil galaxias enteras, cosa que no tiene sentido cómo en una pupila tan pequeña se puedan guardar tantas estrellas."
+          "Para ver el cielo no es necesario mirar hacia arriba, solo basta con ver en tus ojos mil galaxias enteras; deseo que nuestra amistad no sea pasajera."
         ]
       },
       {
         level: 5,
         title: "520",
         paragraphs: [
-          "Porque así como en Boulevard, incluso cuando no estés, te pediré que tú cumplas mi sueño, porque uno de mis más grandes sueños desde que te conozco es que tú cumplas los tuyos."
+          "Eres ese salvavidas que le llegó a mi alma, y una rehabilitación para querer ser mejor persona.",
+          "Por lo que representas para mí sé que no me importa ser atropellado con tal de protegerte, porque si de todos modos para los humanos la muerte es inminente, qué mejor forma de irse que protegiendo lo que amamos, aunque si no es necesario mejor veamos a los lados cuando las calles estemos cruzando.",
+          "Porque así como en Boulevard, incluso cuando yo no esté, te pediré que tú cumplas mi sueño, porque uno de mis más grandes sueños desde que te conozco es que tú cumplas los tuyos."
         ]
       },
       {
@@ -599,6 +605,7 @@
       {
         level: 8,
         title: "Perdón",
+        isLastAdded: true,
         paragraphs: [
           "Nunca pensé escribirte algo así, y es raro considerando que soy una persona la cual imagina demasiadas escenas imaginarias que no van a pasar, ¿y es que quién se imagina haciendo una escena así a una de las personas que más quiere? Pero lo cierto es que queriendo o no, lo que hice lo hice, y es el mayor pecado que llevo hoy conmigo, y te pido perdón no para que me perdones, sino porque si de algo sirve saber, nunca fue mi intención. La versión que viste de mí ese día sabes que no soy así, y me apena que hayas visto eso; cada célula de mi cuerpo arde de rabia y de dolor odiando a una sola persona, a mí, y tal vez veas estas palabras con incredulidad, pero te prometo que lo que te estoy diciendo es verdad, y pensarás que si de verdad te tengo ese cariño que digo tenerte entonces por qué lo hice, y no te lo puedo responder, porque ni yo lo sé; lo que en ese momento borroso pensé que era un juego resulta que fue mi condena para no poderte ver.",
           "Ahora veo todos los planes con lágrimas, porque no es lo mismo una carrera sin alguien a tu lado en quien puedas confiar, y un primer lugar en cualquier competencia internacional no vale si no estás, ni ningún proyecto en mente suena bien, porque no quiero para esas cosas a nadie más a mi lado, solo quiero que seas tú, y creo que nunca te lo dije pero en esas cosas solo tú me traes una calma y paz que me hace confiar. Pero mi error ahora por toda mi vida me acompañará.",
@@ -608,20 +615,30 @@
       {
         level: 9,
         title: "Gracias",
+        isLastAdded: true,
         paragraphs: [
-          "Gracias por abrazarme cuando, sin tú saberlo, yo no podía más, pero no te lo decía para que no vieras en carne propia mi debilidad, donde lo acogedor de tu presencia me empujaba a que mis lágrimas empezaran a brotar, pero me las tragaba para que no las vieras, y cuando se me escapaba una dejaba que cayera en tu espalda antes de que nuestras caras se volvieran a juntar.",
-          "Gracias por cuando te decía \"te quiero\", respondías con un \"te quiero más\"; te juro que para mí es algo sin igual, y perdón por decirte que escucharte decir eso para mí es absurdo, no porque piense que no lo dices con sinceridad, sino que pienso que lo dices solo porque no sabes la magnitud del cariño que te tengo a ti, pero entendí que no me corresponde decir eso, que no me corresponde ni asumir ni decir eso.",
+          "Gracias por abrazarme cuando, sin tú saberlo, yo no podía más, pero no te lo decía para que no vieras en carne propia mi debilidad, donde lo acogedor de tu presencia me hacía sentir mejor en un día que iba mal.",
+          "Gracias por cuando te decía \"te quiero\", respondías con un \"te quiero más\"; te juro que para mí es algo que se almacena en mi corazón y por siempre se va a guardar, y perdón por decirte que escucharte decir eso para mí es absurdo, no porque piense que no lo dices con sinceridad, sino que pienso que lo dices solo porque no sabes la magnitud del cariño que te tengo a ti, pero entendí que eso no me corresponde decir.",
           "Gracias por pedirme que aprenda a descansar, aunque ya sabemos que no lo haré una vez más, porque ya vimos lo que ocurre cuando apago mi mente para mi estrés alejar, y mi guardia baja.",
-          "Quise escribirte una carta inundada de las razones por las que te pido perdón, pero aun este arrepentimiento es el más grande que he llegado en esta vida a sentir yo, mi agradecimiento es muuuucho mayor.",
-          "Quisiera poderte olvidar, para que alejarme no divida en dos mi alma, pero prefiero no hacerlo porque amar tiene un precio de un posible dolor que estoy dispuesto a pagar, y aunque soy solo un tonto, siempre entendí con madurez: si me dieran a elegir volver a vivir toda esta historia sabiendo que al repetirse me va a doler, sin duda lo volvería a hacer; intentaría claramente el final cambiar, pero sabemos que la vida esa opción no nos da, y ahí fue cuando comprendí que nadie sabe cuánto quiere a alguien hasta que ese alguien no está, y yo que siempre supe que me eras importante, aun así no se comparó cuando ya no estabas más.",
+          "Quise escribirte una carta inundada de las razones por las que te pido perdón, pero aunque este arrepentimiento es el más grande que he llegado en esta vida a sentir yo, mi agradecimiento es muuuucho mayor.",
+          "Quisiera poderte olvidar, para que alejarme no divida en dos mi alma, pero prefiero no hacerlo porque \"amar tiene un precio de un posible dolor que estoy dispuesto a pagar\", y aunque soy solo un tonto, es lo que siempre entendí con madurez: si me dieran a elegir volver a vivir toda esta historia sabiendo que al repetirse me va a doler, sin duda lo volvería a hacer; intentaría claramente el final cambiar, pero sabemos que la vida esa opción no nos da, y ahí fue cuando comprendí que nadie sabe cuánto quiere a alguien hasta que ese alguien no está, y yo que siempre supe que me eras importante, aun así no se comparó cuando ya no estabas más.",
+          "Porque nunca te quise más que cuando ya no te pude escribir.",
           "Creo firmemente en que la vida no da segundas oportunidades para que nosotros mismos los humanos aprendamos a podernos perdonar, pero debo admitir que cuando he tenido una esa oportunidad se crea algo mucho más especial, porque la taza rota que se repara con oro es mucho más valiosa que su obra original, y que a pesar de las dificultades de volver a confiar, las flores más bellas son las que crecen antes, después y durante la adversidad, aunque no siempre eso llega a pasar; sin embargo, siempre vale más al menos intentar, vale más un intento fallido que un \"jamás supe qué pasaría si me permitiera que llegara a pasar\".",
           "Pero en este raro caso no es mi decisión, es tuya, pero lo que me digas lo respetaré al pie de la letra hasta donde mi loca cabeza logre las instrucciones captar.",
           "Conocernos sé que tiene sus razones importantes que solo el destino entenderá, y separarnos sería como detener la tierra para que el día y la hora nocturna se puedan separar, pero solo quitaría el equilibrio, que un lado se enfríe y el otro se caliente de más, haciendo que ese mundo creado por alguien llegara a una consecuencia que cualquiera quisiera evitar.",
           "Porque destrozar, botar o alejar a lo que te falló parece la mejor opción, pero ahí está la cuestión: es más fácil desechar y abortar el plan que no funcionó, pero es inmensamente más complejo hacer que funcione lo que quizás empezó bien pero bien no terminó; destruir es fácil, pero reconstruir no. Sin embargo, vale más una máquina a la que ya le conoces sus defectos —porque todas las máquinas los tendrán—, pero solo a la que ya se los conoces puedes trabajar en paz, porque conoces su sistema a profundidad.",
-          "Dicho todo esto, lo cual creo firmemente, el reparar o desechar es una decisión que nadie puede a otro obligar; es algo personal que cada quien decidirá en base a su futuro y propio bienestar."
+          "Dicho todo esto, lo cual creo firmemente, el reparar o desechar es una decisión que nadie puede a otro obligar; es algo personal que cada quien decidirá en base a su futuro y propio bienestar.",
+          "Si esta es la despedida, para mi cabeza es un concepto que nunca será capaz de internalizar, y me duele y asusta ese hecho; es una pesadilla que yo mismo recreé, la culpa es más grande que yo y el arrepentimiento también; veo que mis acciones de un solo día fueron tan malas que fácilmente opacaron las de todos los demás días que he estado contigo, y al ver eso no me reconozco a mí mismo.",
+          "Pero igual, aunque por mi error ahora solo te pueda ver de lejos y que hablarte en clases se vuelva incómodo a partir de ahora, para mí es muy importante que sepas que aunque ya no me consideres un buen amigo, para mí tú lo sigues siendo, y si me necesitas siempre estaré, a pesar de que ahora me vuelva una persona lejana, y que por cada vez que me acompañaste a hacer algo que no quería hacer, por cada vez que me acompañaste en el cafetín, o me acompañaste a comer, o me diste palabras de aliento cuando lo necesité, o me soportaste cuando me ponía fastidioso e insoportable, o cuando te hice preocupar o pasabas los trabajos, o me metías en tu grupo de exposición cuando faltaba, o le decías al profe que estaba enfermo cuando simplemente no quería ir, por todas esas cosas y obviamente muchas más para mí siempre serás la mejor, y se quedan cortas las palabras, pero en verdad gracias."
         ]
       }
     ];
+
+    const screenNames = {
+      "screen-intro": "Pantalla inicial (Escrito previo)",
+      "screen-cover": "Portada principal (Imagen)",
+      "screen-levels": "Índice de Capítulos"
+    };
 
     let activeSession = null;
 
@@ -662,13 +679,13 @@
       }).catch(() => {});
     }
 
-    function finalizeActiveLevelReport(reason = "salida") {
+    function finalizeActiveReport(reason = "salida") {
       if (!activeSession) return false;
       const endTime = new Date();
       const durationMs = endTime.getTime() - activeSession.startTime.getTime();
       const message =
         `📖 Poemario — Registro\n` +
-        `• Nivel: ${activeSession.level} (${activeSession.title})\n` +
+        `• Sección: ${activeSession.label}\n` +
         `• Inicio: ${formatClock(activeSession.startTime)}\n` +
         `• Salida: ${formatClock(endTime)} (${reason})\n` +
         `• Duración total: ${formatDuration(durationMs)}`;
@@ -678,9 +695,16 @@
       return true;
     }
 
+    function startSectionSession(label) {
+      activeSession = {
+        label,
+        startTime: new Date()
+      };
+    }
+
     function goToScreen(screenId) {
-      if (screenId !== "screen-reader" && activeSession) {
-        finalizeActiveLevelReport("cambio de pantalla");
+      if (activeSession) {
+        finalizeActiveReport("cambio de pantalla");
       }
 
       document.querySelectorAll(".screen").forEach((screen) => {
@@ -690,6 +714,10 @@
       const target = document.getElementById(screenId);
       if (target) {
         target.classList.add("active");
+      }
+
+      if (screenNames[screenId]) {
+        startSectionSession(screenNames[screenId]);
       }
 
       const canvas = document.getElementById("fireworks-canvas");
@@ -703,19 +731,15 @@
 
     function openPoemLevel(levelIndex) {
       if (activeSession) {
-        finalizeActiveLevelReport("cambio de nivel");
+        finalizeActiveReport("cambio de sección");
       }
 
       const poem = poems[levelIndex];
       if (!poem) return false;
 
-      activeSession = {
-        level: poem.level,
-        title: poem.title,
-        startTime: new Date()
-      };
+      startSectionSession(`Capítulo ${poem.level} (${poem.title})`);
 
-      document.getElementById("reader-level-label").textContent = `Nivel ${poem.level} de ${poems.length}`;
+      document.getElementById("reader-level-label").textContent = `Capítulo ${poem.level} de ${poems.length}`;
       document.getElementById("reader-heading").textContent = poem.title;
 
       const bodyEl = document.getElementById("poem-body");
@@ -727,159 +751,152 @@
       });
 
       document.getElementById("prev-poem-btn").disabled = levelIndex === 0;
- document.getElementById("next-poem-btn").disabled = levelIndex === poems.length - 1;
-      document.getElementById("prev-poem-btn").dataset.index = levelIndex;
-      document.getElementById("next-poem-btn").dataset.index = levelIndex;
+      document.getElementById("next-poem-btn").disabled = levelIndex === poems.length - 1;
+      document.getElementById("prev-poem-btn").dataset.targetIndex = String(levelIndex - 1);
+      document.getElementById("next-poem-btn").dataset.targetIndex = String(levelIndex + 1);
 
-      goToScreen("screen-reader");
-      return false;
-    }
+      document.querySelectorAll(".screen").forEach((screen) => {
+        screen.classList.remove("active");
+      });
+      document.getElementById("screen-reader").classList.add("active");
 
-    function navigatePoem(delta) {
-      const current = Number(document.getElementById("next-poem-btn").dataset.index || 0);
-      const nextIndex = current + delta;
-      if (nextIndex >= 0 && nextIndex < poems.length) {
-        return openPoemLevel(nextIndex);
-      }
+      const canvas = document.getElementById("fireworks-canvas");
+      if (canvas) canvas.style.opacity = "0.25";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return false;
     }
 
     function exitPoemLevel() {
-      finalizeActiveLevelReport("volver a niveles");
-      return goToScreen("screen-levels");
+      goToScreen("screen-levels");
+      return false;
+    }
+
+    function navigatePoem(delta) {
+      const btn = delta < 0 ? document.getElementById("prev-poem-btn") : document.getElementById("next-poem-btn");
+      const targetIndex = Number(btn.dataset.targetIndex);
+      if (!Number.isNaN(targetIndex) && targetIndex >= 0 && targetIndex < poems.length) {
+        openPoemLevel(targetIndex);
+      }
+      return false;
     }
 
     function renderLevels() {
       const grid = document.getElementById("levels-grid");
       grid.innerHTML = "";
 
-      poems.forEach((poem, idx) => {
+      poems.forEach((poem, index) => {
         const card = document.createElement("button");
         card.type = "button";
-        card.className = poem.isFlores ? "level-card flores-card" : "level-card";
-        card.onclick = () => openPoemLevel(idx);
+        let extraClass = "";
+        if (poem.isFlores) extraClass = " flores-card";
+        if (poem.isLastAdded) extraClass = " dark-card";
+        card.className = "level-card" + extraClass;
+        card.onclick = () => openPoemLevel(index);
 
+        let extraHtml = "";
         if (poem.isFlores) {
-          card.innerHTML = `
-            <svg class="red-flower-deco" style="top: 8px; right: 10px; width: 28px;" viewBox="0 0 64 64">
-              <circle cx="32" cy="18" r="10" fill="#e11d48"/>
-              <circle cx="46" cy="28" r="10" fill="#e11d48"/>
-              <circle cx="40" cy="44" r="10" fill="#e11d48"/>
-              <circle cx="24" cy="44" r="10" fill="#e11d48"/>
-              <circle cx="18" cy="28" r="10" fill="#e11d48"/>
-              <circle cx="32" cy="31" r="7" fill="#fde047"/>
+          extraHtml = `
+            <svg class="red-flower-deco" style="top: 10px; right: 12px; width: 26px;" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="18" r="9" fill="#e11d48"/>
+              <circle cx="45" cy="28" r="9" fill="#e11d48"/>
+              <circle cx="40" cy="43" r="9" fill="#e11d48"/>
+              <circle cx="24" cy="43" r="9" fill="#e11d48"/>
+              <circle cx="19" cy="28" r="9" fill="#e11d48"/>
+              <circle cx="32" cy="32" r="7" fill="#fbbf24"/>
             </svg>
-            <svg class="red-flower-deco" style="bottom: 8px; right: 34px; width: 22px;" viewBox="0 0 64 64">
-              <circle cx="32" cy="18" r="10" fill="#be123c"/>
-              <circle cx="46" cy="28" r="10" fill="#be123c"/>
-              <circle cx="40" cy="44" r="10" fill="#be123c"/>
-              <circle cx="24" cy="44" r="10" fill="#be123c"/>
-              <circle cx="18" cy="28" r="10" fill="#be123c"/>
-              <circle cx="32" cy="31" r="7" fill="#fef08a"/>
+            <svg class="red-flower-deco" style="bottom: 10px; right: 44px; width: 20px;" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="18" r="9" fill="#f43f5e"/>
+              <circle cx="45" cy="28" r="9" fill="#f43f5e"/>
+              <circle cx="40" cy="43" r="9" fill="#f43f5e"/>
+              <circle cx="24" cy="43" r="9" fill="#f43f5e"/>
+              <circle cx="19" cy="28" r="9" fill="#f43f5e"/>
+              <circle cx="32" cy="32" r="7" fill="#fde047"/>
             </svg>
           `;
+        } else if (poem.isLastAdded) {
+          extraHtml = `<span class="level-subnote">Últimos agregados (no incluidos en el poemario original)</span>`;
         }
 
-        const badge = document.createElement("span");
-        badge.className = "level-badge";
-        badge.textContent = `Nivel ${poem.level}`;
-
-        const title = document.createElement("div");
-        title.className = "level-title";
-        title.textContent = poem.title;
-
-        card.appendChild(badge);
-        card.appendChild(title);
+        card.innerHTML = `
+          <span class="level-badge">Capítulo ${poem.level}</span>
+          <div class="level-title">${poem.title}</div>
+          ${extraHtml}
+        `;
         grid.appendChild(card);
       });
     }
 
-    /* Fuegos artificiales morados suaves */
-    (function initPurpleFireworks() {
-      const canvas = document.getElementById("fireworks-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let particles = [];
-      let width = 0;
-      let height = 0;
+    window.addEventListener("pagehide", () => finalizeActiveReport("cierre de página"));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        finalizeActiveReport("pestaña oculta / salida");
+      }
+    });
 
-      function resize() {
+    (function initFireworks() {
+      const canvas = document.getElementById("fireworks-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
-      }
+      });
 
-      window.addEventListener("resize", resize);
-      resize();
-
-      const purplePalette = ["#7c3aed", "#8b5cf6", "#a855f7", "#c084fc", "#6d28d9"];
+      const colors = ["#7c3aed", "#9333ea", "#a855f7", "#c084fc", "#6d28d9", "#d8b4fe"];
+      const particles = [];
 
       function spawnBurst() {
-        const cx = width * (0.15 + Math.random() * 0.7);
-        const cy = height * (0.14 + Math.random() * 0.42);
-        const count = 22;
-        const color = purplePalette[Math.floor(Math.random() * purplePalette.length)];
-
+        const cx = Math.random() * width * 0.8 + width * 0.1;
+        const cy = Math.random() * height * 0.45 + height * 0.08;
+        const count = 26;
         for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-          const speed = 1.2 + Math.random() * 2.4;
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = Math.random() * 2.4 + 1.1;
           particles.push({
             x: cx,
             y: cy,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
-            alpha: 0.85,
-            decay: 0.012 + Math.random() * 0.01,
-            size: 2 + Math.random() * 2.2,
-            color
+            alpha: 1,
+            size: Math.random() * 2.6 + 1.5,
+            color: colors[Math.floor(Math.random() * colors.length)]
           });
         }
       }
 
-      function step() {
-        ctx.clearRect(0, 0, width, height);
+      spawnBurst();
+      setInterval(spawnBurst, 1500);
 
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
           p.vy += 0.025;
-          p.alpha -= p.decay;
-
+          p.alpha -= 0.015;
           if (p.alpha <= 0) {
             particles.splice(i, 1);
             continue;
           }
-
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.globalAlpha = p.alpha;
           ctx.fillStyle = p.color;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
           ctx.fill();
-          ctx.restore();
         }
-
-        requestAnimationFrame(step);
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
       }
 
-      spawnBurst();
-      setInterval(spawnBurst, 1900);
-      step();
+      animate();
     })();
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && activeSession) {
-        finalizeActiveLevelReport("pestaña oculta");
-      }
-    });
-
-    window.addEventListener("pagehide", () => {
-      if (activeSession) {
-        finalizeActiveLevelReport("cierre de página");
-      }
-    });
-
     renderLevels();
+    startSectionSession(screenNames["screen-intro"]);
   </script>
 </body>
 </html>
